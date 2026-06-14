@@ -1,0 +1,372 @@
+:root {
+    --bg-dark: #09090e;
+    --card-bg: #121223;
+    --primary-purple: #6c5ce7;
+    --accent-neon: #00ecb9;
+    --wrong-red: #ff4d4d;
+    --text-main: #ffffff;
+    --text-muted: #7d7d9d;
+}
+
+body {
+    background-color: #1a1a2e;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Mobile Container Frame */
+.mobile-frame {
+    width: 360px;
+    height: 740px;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Status Bar */
+.status-bar {
+    padding: 15px 20px 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    z-index: 10;
+}
+
+.status-icons i {
+    margin-left: 5px;
+}
+
+/* Auth Screens (Login & Signup Pages) */
+.auth-screen {
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 80%;
+}
+
+.auth-screen h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    background: linear-gradient(to right, #ffffff, #a0a0c0); /* Direct clean colors */
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard property for all browsers */
+    -webkit-text-fill-color: transparent;
+    color: transparent; /* Fallback jo transparency confirm karega */
+}
+
+.auth-toggle {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.auth-toggle a {
+    color: var(--primary-purple);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.auth-toggle a:hover {
+    color: var(--accent-neon);
+}
+
+/* App Screens Control (Dashboard Sections) */
+.app-screen {
+    display: none;
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 60px;
+}
+
+.app-screen.active {
+    display: block;
+}
+
+/* UI Header Elements */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+/* Today's Progress Card */
+.progress-card {
+    background: linear-gradient(135deg, #1e1e38, #121223);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    border: 1px solid #232343;
+}
+
+.progress-card h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.circle-progress {
+    width: 65px;
+    height: 65px;
+    border: 4px solid var(--primary-purple);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 0 10px rgba(108, 92, 231, 0.3);
+}
+
+.progress-details p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.progress-details strong {
+    color: var(--text-main);
+}
+
+/* Task Cards List */
+.task-list h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.task-card {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--primary-purple);
+    transition: 0.3s ease;
+}
+
+.task-card.completed { 
+    border-left-color: var(--accent-neon); 
+    opacity: 0.5; 
+}
+
+.task-card.failed { 
+    border-left-color: var(--wrong-red); 
+    opacity: 0.5; 
+}
+
+.task-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 15px;
+}
+
+.task-info p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Task Action Buttons (Ticks) */
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-check {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-check.right { background-color: var(--accent-neon); box-shadow: 0 0 8px rgba(0, 236, 185, 0.3); }
+.btn-check.wrong { background-color: var(--wrong-red); box-shadow: 0 0 8px rgba(255, 77, 77, 0.3); }
+.btn-check:hover { transform: scale(1.1); }
+
+.status-badge {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Input Forms (For Task Add, Login, Signup) */
+.task-form input, .task-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background-color: var(--card-bg);
+    border: 1px solid #232343;
+    border-radius: 12px;
+    color: white;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.task-form input:focus, .task-form textarea:focus {
+    border-color: var(--primary-purple);
+    outline: none;
+    box-shadow: 0 0 8px rgba(108, 92, 231, 0.2);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-purple);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #5b4cdb;
+    transform: translateY(-1px);
+}
+
+/* Profile Section Styling */
+.profile-header {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    font-size: 40px;
+    background: #232343;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+    border: 2px solid var(--primary-purple);
+}
+
+.profile-header h3 {
+    margin: 0 0 5px 0;
+    font-size: 22px;
+}
+
+.level {
+    color: var(--accent-neon);
+    font-weight: bold;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Gamified Statistics Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stat-box {
+    background-color: var(--card-bg);
+    padding: 15px 10px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #232343;
+}
+
+.stat-box h5 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    color: #fff;
+}
+
+.stat-box.xp h5 { color: var(--accent-neon); }
+.stat-box.coins h5 { color: #f1c40f; }
+.stat-box.streak h5 { color: #ff6b6b; }
+
+.stat-box p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Flash Error Messages Alert Banner */
+.flash-message {
+    background-color: var(--wrong-red);
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 10px 20px 0 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(255, 77, 77, 0.2);
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65px;
+    background-color: var(--card-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #232343;
+    box-sizing: border-box;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.nav-item.active {
+    color: var(--primary-purple);
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 3px;
+}
