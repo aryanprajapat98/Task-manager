@@ -189,15 +189,7 @@ def delete_task(id):
     db.session.commit()
     return redirect(url_for('index'))
 
-# app.py ke sabse neeche ka code isse replace karein
-import webview
-import threading
 
-def start_flask():
-    # Flask server ko background mein chalane ke liye
-    app.run(host='127.0.0.1', port=5000, debug=False, use_reloader=False)
-
-# app.py ke sabse end mein sirf itna code rakhein:
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
