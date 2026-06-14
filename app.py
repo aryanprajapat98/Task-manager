@@ -197,16 +197,8 @@ def start_flask():
     # Flask server ko background mein chalane ke liye
     app.run(host='127.0.0.1', port=5000, debug=False, use_reloader=False)
 
+# app.py ke sabse end mein sirf itna code rakhein:
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-        
-    # 1. Flask server ko alag thread mein shuru karein
-    t = threading.Thread(target=start_flask)
-    t.daemon = True
-    t.start()
-    
-    # 2. Chrome/Edge ke bina ek asli Software Window kholein
-    # Aap window ka size aur title yahan set kar sakte hain
-    webview.create_window("Task RPG Developer App", "http://127.0.0.1:5000", width=450, height=800, resizable=True)
-    webview.start()
+    app.run(debug=True)
